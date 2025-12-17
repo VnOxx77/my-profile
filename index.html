@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, #1a1f4b, #0b0f2a 60%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e9ecff;
+      overflow: hidden;
+    }/* Starry night */
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.25;
+  animation: drift 30s linear infinite;
+}
+@keyframes drift { from { background-position: 0 0; } to { background-position: 600px 600px; } }
+
+/* Magic particles */
+.spark {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #c7ccff;
+  filter: blur(1px);
+  opacity: .7;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float { 0%{transform: translateY(0)} 50%{transform: translateY(-18px)} 100%{transform: translateY(0)} }
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 360px;
+  padding: 28px 26px 30px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 70px rgba(0,0,0,.45);
+  text-align: center;
+  animation: pop .9s ease;
+}
+@keyframes pop { from { transform: scale(.85); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+
+.ring {
+  position:absolute; inset:-2px; border-radius:28px;
+  background: linear-gradient(135deg, #9aa3ff, #d9b7ff, #9aa3ff);
+  filter: blur(10px); opacity:.35; z-index:-1;
+}
+
+.avatar {
+  width: 128px; height: 128px; margin: 0 auto 12px;
+  border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 6px rgba(155,162,255,.25), 0 18px 40px rgba(0,0,0,.45);
+}
+.avatar img { width:100%; height:100%; object-fit: cover; }
+
+h1 { margin: 12px 0 6px; font-size: 28px; letter-spacing:.3px; }
+.subtitle { font-size: 13px; opacity:.85; margin-bottom: 14px; }
+
+.about {
+  font-size: 14px; line-height: 1.7; opacity:.95; margin-bottom: 18px;
+}
+
+.btns { display:flex; gap:10px; justify-content:center; }
+button {
+  border:none; cursor:pointer; padding:10px 16px; border-radius:14px;
+  font-size:14px; color:#0b0f2a;
+  background: linear-gradient(135deg, #d9ddff, #b9c0ff);
+  transition:.25s ease;
+}
+.ghost { background: transparent; color:#e9ecff; border:1px solid rgba(233,236,255,.45); }
+button:hover { transform: translateY(-2px) scale(1.04); }
+
+.popup { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(7,9,29,.65); z-index:5; }
+.popup .box { width:300px; padding:22px; border-radius:18px; background: linear-gradient(180deg, #eef0ff, #cfd6ff); color:#0b0f2a; text-align:center; animation: pop .35s ease; }
+.close { margin-top:14px; background:#8a94ff; color:white; }
+
+footer { margin-top:14px; font-size:11px; opacity:.6; }
+
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="spark" style="left:10%; top:20%"></div>
+  <div class="spark" style="left:80%; top:30%"></div>
+  <div class="spark" style="left:30%; top:75%"></div>  <div class="card">
+    <div class="ring"></div>
+    <div class="avatar">
+      <!-- PFP DEFAULT ELAINA -->
+      <img src="elaina.jpg" alt="Elaina - Majo no Tabitabi">
+    </div>
+    <h1>Arvel/adit</h1>
+    <div class="subtitle">penikmat anime</div>
+    <div class="about">
+      halo, salam kenal gw arvel. Tujuan gw
+      itu pengen bisa menambah temen
+      dan sharing pengalaman bareng, semoga
+      kita bisa akrab ya✌
+    </div>
+    <div class="btns">
+      <button onclick="openPopup()">status</button>
+      <button class="ghost" onclick="alert('halo, makasih udah mampir👋')">Sapa</button>
+    </div>
+    <footer>tt: @aditvell5</footer>
+  </div>  <div class="popup" id="popup">
+    <div class="box">
+      <h3>Status😱</h3>
+      <p>Role: MC kehidupan</p>
+      <p>Hobi: Nonton anime & denger musik</p>
+      <p>Motto: Lihat dunia apa adanya</p>
+      <button class="close" onclick="closePopup()">Tutup</button>
+    </div>
+  </div>  <script>
+    function openPopup(){ document.getElementById('popup').style.display='flex'; }
+    function closePopup(){ document.getElementById('popup').style.display='none'; }
+  </script></body>
+</html>
